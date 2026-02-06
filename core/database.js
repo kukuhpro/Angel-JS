@@ -1,67 +1,57 @@
-const sqlite3 = require('sqlite3').verbose()
+const path = require('path')
+const Database = require('better-sqlite3')
 
 class database {
-    constructor() {
-        this.db = new sqlite3.Database(':memory:')
+    constructor(dbPath) {
+        const resolvedPath = dbPath || path.join(path.resolve(), 'data', 'app.db')
+
+        // Ensure data directory exists
+        const fs = require('fs')
+        const dir = path.dirname(resolvedPath)
+        if (!fs.existsSync(dir)) {
+            fs.mkdirSync(dir, { recursive: true })
+        }
+
+        this.db = new Database(resolvedPath)
+        this.db.pragma('journal_mode = WAL')
+        this.db.pragma('foreign_keys = ON')
     }
 
     create(query) {
-        return new Promise((resolve, reject) => {
-            const callbackFunction = () => {
-                this
-                    .db
-                    .run(query)
-
-                resolve()
-            }
-
-            this.serialize(callbackFunction)
-        })
+        return this.db.exec(query)
     }
 
-    select(query) {
-        return new Promise((resolve, reject) => {
-            const callbackFunction = () => {
-                this
-                    .db
-                    .each(query, (err, row) => {
-                        if (err != null) {
-                            reject(err)
-                        } else {
-                            resolve(row)
-                        }
-                    })
-            }
-
-            this.serialize(callbackFunction)
-        })
+    select(query, params) {
+        const stmt = this.db.prepare(query)
+        return params ? stmt.all(...params) : stmt.all()
     }
 
-    serialize(func) {
-        this
-            .db
-            .serialize(func)
+    selectOne(query, params) {
+        const stmt = this.db.prepare(query)
+        return params ? stmt.get(...params) : stmt.get()
     }
 
-    insert(query, arrayValue) {
-        return new Promise((resolve, reject) => {
-            const callbackFunction = () => {
-                let stmt = this
-                    .db
-                    .prepare(query)
+    insert(query, params) {
+        const stmt = this.db.prepare(query)
+        return params ? stmt.run(...params) : stmt.run()
+    }
 
-                for (var index = 0; index < arrayValue.length; index++) {
-                    var element = arrayValue[index]
-                    stmt.run(element)
-                }
+    update(query, params) {
+        const stmt = this.db.prepare(query)
+        return params ? stmt.run(...params) : stmt.run()
+    }
 
-                stmt.finalize()
+    delete(query, params) {
+        const stmt = this.db.prepare(query)
+        return params ? stmt.run(...params) : stmt.run()
+    }
 
-                resolve()
-            }
+    transaction(fn) {
+        return this.db.transaction(fn)()
+    }
 
-            this.serialize(callbackFunction)
-        })
+    close() {
+        this.db.close()
     }
 }
 

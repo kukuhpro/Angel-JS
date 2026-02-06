@@ -1,1 +1,10 @@
-{% extends('site/layouts.html') %}
+{% extends "site/layouts.html" %}
+
+{% block content %}
+    <div class="container" style="margin-top: 50px;">
+        <h2>Dashboard</h2>
+        <p>Welcome back, <strong>{{ user.name or user.username }}</strong>!</p>
+        <p>Role: {{ user.role }}</p>
+        <a href="{{ URL.route('form.logout') }}" class="btn btn-default">Logout</a>
+    </div>
+{% endblock %}

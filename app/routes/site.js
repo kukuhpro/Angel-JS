@@ -9,6 +9,10 @@ module.exports = (Route) => {
             'uses': 'auth@login',
             'validation': 'loginRequest'
         }),
+        Route.GET('/backoffice/logout', {
+            'as': 'form.logout',
+            'uses': 'auth@logout'
+        }),
         Route.GET('/dashboard', {
             'as': 'home.index',
             'uses': 'dashboard@home',

@@ -8,6 +8,9 @@ class Controller {
 
     setupSomeHelper(core) {
         this.cache = core.cache
+        this.db = core.db
+        this.env = core.env
+        this.logger = core.logger
     }
 
     /**

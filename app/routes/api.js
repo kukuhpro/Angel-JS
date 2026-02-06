@@ -5,17 +5,22 @@ module.exports = (Route) => {
             uses: 'site@index',
             middleware: ['apiAuthentication']
         }),
+        Route.POST('/auth/login', {
+            as: 'api.auth.login',
+            uses: 'auth@apiLogin',
+            validation: 'loginRequest'
+        }),
         Route.POST('/payment/request', {
             as: 'request.payment',
             uses: 'auth@requestPayment',
-            middleware: ['ApiAuthentication'],
+            middleware: ['apiAuthentication'],
             validation: 'paymentRequest'
         }),
         Route.GET('/payment/charge', {
             as: 'charge.payment',
             uses: 'site@paymentCharge'
         }),
-        Route.GROUP({'prefix': '/user', 'middleware': ['ApiAuthentication']}, (Route) => {
+        Route.GROUP({'prefix': '/user', 'middleware': ['jwtAuthentication']}, (Route) => {
             return [
                 Route.GET('/profile', {
                     as: 'user.profile',

@@ -5,12 +5,16 @@
   "main": "app.js",
   "scripts": {
     "start": "NODE_ENV=production ENV=production node app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node app.js",
+    "seed": "node seed.js",
+    "test": "jest --forceExit --detectOpenHandles"
   },
   "author": "Kukuh <kukuhpro@gmail.com>",
   "license": "MIT",
   "dependencies": {
     "axios": "^0.16.2",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.6.2",
     "body-parser": "^1.17.2",
     "cache-manager": "^2.4.0",
     "cache-manager-redis": "^0.4.0",
@@ -22,10 +26,16 @@
     "express-session": "^1.15.4",
     "fs": "0.0.1-security",
     "joi": "^10.6.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
     "nunjucks": "^3.0.1",
     "path": "^0.12.7",
     "rxjs": "^5.4.2",
-    "sqlite3": "^3.1.9",
-    "uuid": "^3.1.0"
+    "uuid": "^3.1.0",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "supertest": "^7.2.2"
   }
 }

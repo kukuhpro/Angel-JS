@@ -9,6 +9,20 @@ class User extends Model {
         return 'users'
     }
 
+    // ─── Relationships ───────────────────────────────────────────────
+
+    posts() {
+        const Post = require(path.resolve() + '/app/models/Post')
+        return this.hasMany(Post)
+    }
+
+    comments() {
+        const Comment = require(path.resolve() + '/app/models/Comment')
+        return this.hasMany(Comment)
+    }
+
+    // ─── Custom Queries ──────────────────────────────────────────────
+
     findByUsername(username) {
         return this.findBy('username', username)
     }

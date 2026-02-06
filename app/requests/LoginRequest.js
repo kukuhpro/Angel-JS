@@ -4,7 +4,8 @@ const SiteRequest = require('./siterequest')
 class LoginRequest extends SiteRequest {
     rules() {
         return {
-            "username": Joi.required()
+            "username": Joi.string().required(),
+            "password": Joi.string().min(1).required()
         }
     }
 }

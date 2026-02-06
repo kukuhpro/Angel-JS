@@ -10,7 +10,7 @@ class Application {
     constructor() {
         this.core = new core()
 
-        this.baseSetup = Array.from(['viewEngineSetup', 'sessionSetup', 'route'])
+        this.baseSetup = Array.from(['loggerSetup', 'viewEngineSetup', 'sessionSetup', 'databaseSetup', 'route', 'errorHandler'])
     }
 
     /**
